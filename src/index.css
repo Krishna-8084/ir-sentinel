@@ -1,0 +1,41 @@
+@import "tailwindcss";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+
+@theme {
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-bg: #060b16;
+  --color-panel: #0d1627;
+  --color-raised: #13203a;
+  --color-line: #213253;
+  --color-ink: #e3ecfa;
+  --color-mute: #93a5c4;
+  --color-cyan: #22d3ee;
+  --color-ok: #34d399;
+  --color-warn: #fb923c;
+  --color-bad: #f87171;
+}
+
+html { color-scheme: dark; }
+body { background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); line-height: 1.6; }
+h1 { font-size: 1.75rem; font-weight: 600; line-height: 1.2; }
+h2 { font-size: 1.15rem; font-weight: 600; }
+h3 { font-weight: 600; }
+:focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 2px; }
+.reveal { animation: reveal .25s ease-out; }
+@keyframes reveal { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+@media print {
+  @page { margin: 14mm; }
+  html { color-scheme: light; }
+  body { background: #fff; color: #111; font-size: 10.5pt; }
+  .no-print { display: none !important; }
+  main { padding: 0 !important; max-width: none !important; }
+  #report { border: 0 !important; background: #fff !important; color: #111 !important; padding: 0 !important; }
+  #report * { color: #111 !important; border-color: #bbb !important; background: transparent !important; }
+  #report section, #report tr { break-inside: avoid; }
+}
